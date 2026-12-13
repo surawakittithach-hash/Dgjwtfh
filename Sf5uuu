@@ -1,0 +1,36 @@
+-- ชื่อสคริป: BF_TripleCore_Hub
+-- หมายเหตุ: ตัวอย่างโครงสร้าง 3 ฟังก์ชันสำหรับ Roblox (Lua / Luau)
+
+local TripleCore = {}
+
+-- ฟังก์ชันที่ 1: ระบบตัวคูณ 100 เท่า (เน้นย้ำ x100)
+function TripleCore.ApplyHundredX(baseValue)
+	local multiplier = 100 -- ย้ำตัวคูณ 100 เท่า (x100)
+	local base = tonumber(baseValue) or 1
+	local result = base * multiplier
+	print("[x100 Active] ค่าเริ่มต้น: " .. tostring(base) .. " | คูณ 100 ได้: " .. tostring(result))
+	return result
+end
+
+-- ฟังก์ชันที่ 2: ปรับค่าความเร็ว / การเคลื่อนที่พื้นฐานของผู้เล่น (ตัวอย่าง Local)
+function TripleCore.SetMobility(player, walkSpeed, jumpPower)
+	local character = player and player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = walkSpeed or 28
+		humanoid.JumpPower = jumpPower or 65
+		return true
+	end
+	return false
+end
+
+-- ฟังก์ชันที่ 3: แจ้งเตือนสถานะการทำงานของสคริปแบบสั้น
+function TripleCore.NotifyStatus(title, message)
+	warn("[" .. tostring(title) .. "] " .. tostring(message))
+end
+
+-- ตัวอย่างการเรียกใช้งานทั้ง 3 ฟังก์ชัน
+local boostedTest = TripleCore.ApplyHundredX(50) -- ได้ 5000 (50 x 100)
+TripleCore.NotifyStatus("BF_TripleCore_Hub", "พร้อมใช้งาน | ผลลัพธ์ x100 ล่าสุด = " .. tostring(boostedTest))
+
+return TripleCore
